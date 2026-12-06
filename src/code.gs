@@ -38,15 +38,22 @@ const CONFIG = Object.freeze({
     "N/A",
   ],
 });
+const DEFAULT_APP_ENV = "production";
+
 function doGet() {
   const template = HtmlService.createTemplateFromFile("index");
+  const appEnv = PropertiesService.getScriptProperties().getProperty("APP_ENV");
+  const isStaging = DEFAULT_APP_ENV === "staging" || appEnv === "staging";
+  const appTitle = isStaging ? "Monetra — Staging" : "Mis Gastos";
+  template.appTitle = appTitle;
+  template.environmentLabel = isStaging ? "STAGING · Hoja de pruebas" : "";
   template.sheetUrl =
     "https://docs.google.com/spreadsheets/d/" +
     encodeURIComponent(property_("SPREADSHEET_ID")) +
     "/edit";
   return template
     .evaluate()
-    .setTitle("Mis Gastos")
+    .setTitle(appTitle)
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
 }
 function include_(name) {

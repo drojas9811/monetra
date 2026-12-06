@@ -19,6 +19,8 @@ function renderPage() {
       ),
     )
     .replaceAll("<?= sheetUrl ?>", "/test-data")
+    .replaceAll("<?= appTitle ?>", "Monetra — Local")
+    .replaceAll("<?= environmentLabel ?>", "LOCAL · Datos de prueba")
     .replace(
       "</head>",
       '<script src="/google-script-mock.js"></script></head>',

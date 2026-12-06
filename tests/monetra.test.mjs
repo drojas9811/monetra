@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import test from "node:test";
+import { runInNewContext } from "node:vm";
 import { openLedger } from "../dev/runtime.mjs";
+import { buildAppsScript } from "../scripts/build-apps-script.mjs";
 
 async function temporaryLedger(t) {
   const directory = await mkdtemp(join(tmpdir(), "monetra-test-"));
@@ -99,6 +101,31 @@ test("cierra un mes anterior con confirmación, PIN y resumen vigente", async (t
   assert.throws(() => book.call("cerrarMes", request), /ya está cerrado/);
 });
 
+test("la publicación de staging muestra la etiqueta aunque APP_ENV esté vacío", async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), "monetra-banner-test-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  for (const environment of ["production", "staging"]) {
+    buildAppsScript(directory, { environment });
+    const output = {
+      setTitle(title) { this.title = title; return this; },
+      addMetaTag() { return this; },
+    };
+    const template = { evaluate: () => output };
+    const sandbox = {
+      HtmlService: { createTemplateFromFile: () => template },
+      PropertiesService: {
+        getScriptProperties: () => ({
+          getProperty: (name) => name === "SPREADSHEET_ID" ? "hoja-de-prueba" : null,
+        }),
+      },
+    };
+    const code = await readFile(join(directory, "code.gs"), "utf8");
+    runInNewContext(code + "\ndoGet();", sandbox);
+    assert.equal(template.environmentLabel, environment === "staging" ? "STAGING · Hoja de pruebas" : "");
+    assert.equal(output.title, environment === "staging" ? "Monetra — Staging" : "Mis Gastos");
+  }
+});
+
 async function start(file) {
   const child = spawn(process.execPath, ["dev/server.mjs"], {
     env: { ...process.env, PORT: "0", MONETRA_DATA_FILE: file },
@@ -150,6 +177,8 @@ test(
       const page = await fetch(server.url + "/");
       assert.equal(page.status, 200);
       const html = await page.text();
+    assert(html.includes("<title>Monetra — Local</title>"));
+    assert(html.includes("LOCAL · Datos de prueba"));
       assert(html.includes("/google-script-mock.js"));
       assert(html.includes('href="/test-data"'));
       assert(!html.includes("<?= sheetUrl ?>"));

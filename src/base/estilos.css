@@ -27,6 +27,19 @@
   display: none !important;
 }
 
+#gastos-demo .environment-banner {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fde68a;
+  color: #422006;
+  font-weight: 700;
+}
+
+#gastos-demo .environment-banner:empty {
+  display: none;
+}
+
 #gastos-demo button,
 #gastos-demo input,
 #gastos-demo select {

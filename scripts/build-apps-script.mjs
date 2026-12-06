@@ -30,8 +30,18 @@ function write(directory, file, content) {
   writeFileSync(path, content);
 }
 
-export function buildAppsScript(directory) {
-  for (const file of copied) write(directory, file, read(file));
+export function buildAppsScript(directory, { environment = "production" } = {}) {
+  assert(["production", "staging"].includes(environment), "Entorno de Apps Script inválido.");
+  const marker = 'const DEFAULT_APP_ENV = "production";';
+  for (const file of copied) {
+    const source = read(file);
+    if (file === "code.gs") {
+      assert(source.includes(marker), "Falta el entorno predeterminado en code.gs.");
+      write(directory, file, source.replace(marker, 'const DEFAULT_APP_ENV = "' + environment + '";'));
+    } else {
+      write(directory, file, source);
+    }
+  }
   for (const file of assetFiles) {
     const tag = file.endsWith(".css") ? "style" : "script";
     write(
@@ -57,6 +67,8 @@ export function buildAppsScript(directory) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const output = join(root, ".apps-script");
-  buildAppsScript(output);
+  buildAppsScript(output, {
+    environment: process.argv.includes("--staging") ? "staging" : "production",
+  });
   console.log("Paquete generado en .apps-script/");
 }

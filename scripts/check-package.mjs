@@ -30,14 +30,14 @@ const claspEntry = join(
   "index.js",
 );
 
-export function withClasp(scriptId, authJson, use) {
+export function withClasp(scriptId, authJson, use, buildOptions) {
   const directory = mkdtempSync(join(realpathSync(tmpdir()), "monetra-clasp-"));
   try {
     const project = join(directory, ".clasp.json");
     const auth = join(directory, ".clasprc.json");
     const packageDir = join(directory, "src");
     assert.deepEqual(packageFiles(sourceDir, sourceFiles).sort(), sourceFiles);
-    buildAppsScript(packageDir);
+    buildAppsScript(packageDir, buildOptions);
     writeFileSync(project, JSON.stringify({ scriptId, rootDir: "src" }), {
       mode: 0o600,
     });

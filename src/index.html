@@ -5,13 +5,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Mis Gastos</title>
+    <title><?= appTitle ?></title>
     <link rel="stylesheet" href="/assets/base/estilos.css" />
     <link rel="stylesheet" href="/assets/registro/estilos.css" />
   </head>
 
   <body>
     <div id="gastos-demo" aria-label="Mis Gastos">
+      <aside class="environment-banner" aria-label="Entorno"><?= environmentLabel ?></aside>
       <div class="demo-banner">
         Mis cuentas personales
         <button

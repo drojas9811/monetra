@@ -56,6 +56,11 @@ en fragmentos HTML que Google Apps Script incluye al servir la página.
 en una carpeta temporal. Edita siempre `src/`. El paquete generado se ignora
 en Git.
 
+La franja superior distingue **LOCAL · Datos de prueba** de **STAGING · Hoja
+de pruebas**. El workflow de staging incluye la franja automáticamente.
+Para generar ese mismo paquete a mano, usa `npm run build:apps-script -- --staging`.
+La propiedad opcional `APP_ENV=staging` también activa la franja en Apps Script.
+
 ## Fuente y manifiesto
 
 `backup/` permanece fuera de Git y conserva el formulario anterior. La app activa sirve `index.html` desde `doGet`. Se verificaron los nombres en el editor original y la lógica de los archivos locales. Queda por comparar el respaldo con la versión publicada.
@@ -93,7 +98,7 @@ Parte de un commit o tag con CI aprobado y el árbol de trabajo limpio. Crea `.c
 {"scriptId":"ID_DEL_PROYECTO_NUEVO","rootDir":".apps-script"}
 ```
 
-En la misma sesión de terminal define esta función. Para la primera publicación en staging cambia ambos nombres de archivo por sus equivalentes de staging.
+En la misma sesión de terminal define esta función. Para publicar en staging, cambia ambos nombres de archivo por sus equivalentes de staging y usa `npm run build:apps-script -- --staging`.
 
 ```sh
 monetra_clasp() {

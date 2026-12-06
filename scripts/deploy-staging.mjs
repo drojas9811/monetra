@@ -97,4 +97,4 @@ withClasp(scriptId, env.STAGING_CLASP_AUTH, (run, packageDir) => {
           .join("\n") +
         "\n",
     );
-});
+}, { environment: "staging" });
