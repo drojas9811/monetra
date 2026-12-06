@@ -1,0 +1,10 @@
+{
+  "budgets": [750000, 250000, 120000, 600000, 300000, 500000, 240000, 180000],
+  "example": {
+    "concept": "Mercado de ejemplo",
+    "amount": 58000,
+    "categoryIndex": 0,
+    "payment": "DC",
+    "bank": "Bancolombia"
+  }
+}
