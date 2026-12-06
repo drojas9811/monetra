@@ -1,0 +1,12 @@
+/backup/
+/.apps-script/
+/dev/data/
+/node_modules/
+.clasp.json
+.clasp.*.json
+.clasprc.json
+.clasprc.*.json
+.env
+.env.*
+/credentials*.json
+/client_secret*.json

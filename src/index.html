@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <base target="_top" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Mis Gastos</title>
+    <link rel="stylesheet" href="/assets/base/estilos.css" />
+    <link rel="stylesheet" href="/assets/registro/estilos.css" />
+  </head>
+
+  <body>
+    <div id="gastos-demo" aria-label="Mis Gastos">
+      <div class="demo-banner">
+        Mis cuentas personales
+        <button
+          id="demo-theme"
+          type="button"
+          aria-label="Cambiar a modo oscuro"
+        >
+          ☾ Oscuro
+        </button>
+      </div>
+      <header>
+        <div>
+          <span class="brand">◒ Mis Gastos</span>
+          <p>Un lugar para tus cuentas.</p>
+        </div>
+        <button class="add" data-action="form">＋ Nuevo gasto</button>
+      </header>
+      <nav>
+        <button class="selected" data-page="summary">Resumen</button
+        ><button data-page="form">Registrar gasto</button
+        ><label class="month"
+          ><select aria-label="Mes del resumen" id="demo-month">
+            <option value="10">Octubre 2026</option>
+            <option value="09">Septiembre 2026</option>
+          </select></label
+        >
+      </nav>
+      <section id="demo-summary">
+        <div class="headline">
+          <div>
+            <span class="eyebrow">TU MES, DE UN VISTAZO</span>
+            <h1 id="demo-title">Octubre en orden.</h1>
+          </div>
+          <span id="demo-status" class="status">Mes abierto</span>
+        </div>
+        <div class="overview">
+          <article class="hero">
+            <span>Disponible para gastos</span
+            ><strong id="demo-available"></strong>
+            <p id="demo-budget"></p>
+            <div class="track">
+              <div id="demo-mainbar"></div>
+            </div>
+            <div class="hero-foot">
+              <span id="demo-used"></span><span id="demo-percent"></span>
+            </div>
+            <button type="button" class="all-expenses" id="demo-all-expenses">
+              Ver gastos del mes <span aria-hidden="true">→</span>
+            </button>
+          </article>
+        </div>
+        <div class="section-heading">
+          <h2>Tus bolsillos</h2>
+          <span>Toca uno para ver sus movimientos</span>
+        </div>
+        <div id="demo-pockets" class="pockets"></div>
+        <div class="section-heading">
+          <h2>Últimos movimientos</h2>
+          <span id="demo-count"></span>
+        </div>
+        <div id="demo-recent" class="recent"></div>
+        <footer>
+          <div>
+            <strong>Cierre mensual</strong>
+            <p>Revisa tus saldos antes de cerrar.</p>
+          </div>
+          <button data-action="closing">Revisar cierre →</button>
+        </footer>
+      </section>
+      <?!= include_("registro/formulario"); ?>
+      <dialog id="demo-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-heading">
+          <div>
+            <span id="dialog-month" class="eyebrow"></span>
+            <h2 id="dialog-title"></h2>
+          </div>
+          <button type="button" id="dialog-close" aria-label="Cerrar detalle">
+            ✕
+          </button>
+        </div>
+        <div class="dialog-scroll">
+          <div id="dialog-metrics" class="dialog-metrics"></div>
+          <h3 id="dialog-count">Movimientos del mes</h3>
+          <div id="dialog-list"></div>
+        </div>
+      </dialog>
+      <p id="demo-budget-note"></p>
+      <button type="button" id="retry-load" hidden>Reintentar carga</button>
+      <p id="demo-message" role="status" aria-live="polite"></p>
+      <div class="sheet-shortcut">
+        <a href="<?= sheetUrl ?>" target="_blank" rel="noopener noreferrer"
+          >Abrir hoja de cálculo <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </div>
+
+    <script src="/assets/registro/comportamiento.js"></script>
+    <script src="/assets/base/app.js"></script>
+  </body>
+</html>

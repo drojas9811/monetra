@@ -1,0 +1,31 @@
+name: Publicar Monetra en staging
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: monetra-staging
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run check:package
+      - run: npm run deploy:staging
+        env:
+          STAGING_CLASP_AUTH: ${{ secrets.STAGING_CLASP_AUTH }}
+          STAGING_SCRIPT_ID: ${{ vars.STAGING_SCRIPT_ID }}
+          STAGING_DEPLOYMENT_ID: ${{ vars.STAGING_DEPLOYMENT_ID }}
+          STAGING_MANIFEST_SHA256: ${{ vars.STAGING_MANIFEST_SHA256 }}
+          STAGING_OWNER_EMAIL: ${{ vars.STAGING_OWNER_EMAIL }}

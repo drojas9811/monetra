@@ -1,0 +1,862 @@
+#gastos-demo {
+  --paper: light-dark(#f5f7f3, #17221e);
+  --surface: light-dark(#fff, #22312a);
+  --ink: light-dark(#213d32, #edf4ed);
+  --sub: light-dark(#63766b, #b6c8bb);
+  --line: light-dark(#e0e8df, #3c5145);
+  --green: light-dark(#356853, #94c6a6);
+  --track: light-dark(#e9eee8, #354a3d);
+  --radius: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    15px/1.5 Arial,
+    sans-serif;
+  padding: 24px;
+  border-radius: 24px;
+  max-width: 980px;
+  margin: auto;
+  box-sizing: border-box;
+}
+
+#gastos-demo * {
+  box-sizing: border-box;
+}
+
+#gastos-demo [hidden] {
+  display: none !important;
+}
+
+#gastos-demo button,
+#gastos-demo input,
+#gastos-demo select {
+  font: inherit;
+  color: inherit;
+}
+
+#gastos-demo button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 10px 16px;
+  min-height: 44px;
+}
+
+#gastos-demo .add {
+  background: var(--green);
+  color: light-dark(#fff, #152c20);
+  border: 0;
+  font-weight: 600;
+}
+
+#gastos-demo header,
+#gastos-demo nav,
+#gastos-demo .headline,
+#gastos-demo .section-heading,
+#gastos-demo footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+#gastos-demo header {
+  margin: 20px 0 24px;
+}
+
+#gastos-demo .brand {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+#gastos-demo p {
+  color: var(--sub);
+  margin: 5px 0 0;
+}
+
+#gastos-demo .demo-banner {
+  font-size: 12px;
+  color: var(--sub);
+  letter-spacing: 0.4px;
+}
+
+#gastos-demo nav {
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+
+#gastos-demo nav button {
+  border: 0;
+  background: transparent;
+  color: var(--sub);
+}
+
+#gastos-demo nav button.selected {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+#gastos-demo .month {
+  margin-left: auto;
+}
+
+#gastos-demo select {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  max-width: 100%;
+  min-height: 44px;
+}
+
+#gastos-demo .headline {
+  margin: 26px 0 20px;
+}
+
+#gastos-demo h1 {
+  font-size: 28px;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  margin: 8px 0;
+}
+
+#gastos-demo h2 {
+  font-size: 19px;
+  margin: 0;
+}
+
+#gastos-demo .eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  color: var(--sub);
+  font-weight: 700;
+}
+
+#gastos-demo .status {
+  background: light-dark(#e4eddf, #304738);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+#gastos-demo .overview {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+}
+
+#gastos-demo .overview article {
+  padding: 24px;
+  border-radius: var(--radius);
+}
+
+#gastos-demo .hero {
+  background: light-dark(#285541, #284d3a);
+  color: #fff;
+}
+
+#gastos-demo .hero p {
+  color: #d0e2d5;
+}
+
+#gastos-demo .overview strong {
+  display: block;
+  font-size: 34px;
+  line-height: 1.25;
+  letter-spacing: -1px;
+  margin: 10px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#gastos-demo .saving {
+  background: light-dark(#e6eddd, #2b3c28);
+}
+
+#gastos-demo .track {
+  height: 8px;
+  background: var(--track);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 20px 0 12px;
+}
+
+#gastos-demo .track > div {
+  height: 100%;
+  width: 0;
+  background: var(--green);
+  border-radius: 8px;
+  transition: width 0.45s ease;
+}
+
+#gastos-demo .hero .track {
+  background: #557663;
+}
+
+#gastos-demo .hero .track > div {
+  background: #c2dd92;
+}
+
+#gastos-demo .hero-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+#gastos-demo .saving > span:last-child {
+  font-size: 12px;
+  color: var(--sub);
+}
+
+#gastos-demo .section-heading {
+  margin: 28px 0 14px;
+}
+
+#gastos-demo .section-heading > span {
+  font-size: 12px;
+  color: var(--sub);
+}
+
+#gastos-demo .pockets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#gastos-demo button.pocket {
+  text-align: left;
+  padding: 18px;
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--radius);
+  width: 100%;
+}
+
+#gastos-demo .pocket-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#gastos-demo .pocket-top span:last-child {
+  font-size: 12px;
+  color: var(--sub);
+}
+
+#gastos-demo .pocket strong {
+  font-size: 21px;
+  display: block;
+  margin-top: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+#gastos-demo .pocket small {
+  color: var(--sub);
+  font-size: 12px;
+}
+
+#gastos-demo .pocket .track {
+  height: 6px;
+  margin: 16px 0 10px;
+}
+
+#gastos-demo .pocket-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+#gastos-demo .recent {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 8px 20px;
+}
+
+#gastos-demo footer {
+  border-top: 1px solid var(--line);
+  margin-top: 28px;
+  padding-top: 20px;
+}
+
+#gastos-demo footer p {
+  font-size: 12px;
+}
+
+#gastos-demo form {
+  background: var(--surface);
+  padding: 24px;
+  border-radius: var(--radius);
+  max-width: 540px;
+  margin: auto;
+}
+
+#gastos-demo form label {
+  display: block;
+  margin-top: 20px;
+}
+
+#gastos-demo input,
+#gastos-demo form select {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+#gastos-demo form button {
+  margin-top: 24px;
+}
+
+#gastos-demo #demo-message {
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+@media (max-width: 580px) {
+  #gastos-demo {
+    padding: 16px;
+  }
+
+  #gastos-demo .overview,
+  #gastos-demo .pockets {
+    grid-template-columns: 1fr;
+  }
+
+  #gastos-demo .month {
+    margin-left: 0;
+  }
+
+  #gastos-demo .overview strong {
+    font-size: 30px;
+  }
+
+  #gastos-demo header .add {
+    padding: 10px;
+  }
+
+  #gastos-demo .brand {
+    font-size: 21px;
+  }
+
+  #gastos-demo .section-heading > span {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #gastos-demo .track > div {
+    transition: none;
+  }
+}
+
+#gastos-demo .demo-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+#gastos-demo .pocket-wrap {
+  min-width: 0;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+#gastos-demo .pocket:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+#gastos-demo .pocket-bottom {
+  flex-wrap: wrap;
+}
+
+#gastos-demo #demo-dialog {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  width: calc(100% - 32px);
+  max-width: 600px;
+  max-height: 85dvh;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 24px 80px #0005;
+  margin: auto;
+}
+
+#gastos-demo #demo-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: dialog-enter 0.2s ease-out;
+}
+
+#gastos-demo #demo-dialog::backdrop {
+  background: #08191099;
+  backdrop-filter: blur(3px);
+}
+
+#gastos-demo .dialog-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+#gastos-demo .dialog-heading h2 {
+  margin-top: 6px;
+}
+
+#gastos-demo .dialog-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px;
+  min-height: 0;
+}
+
+#gastos-demo .dialog-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+#gastos-demo .dialog-metrics span {
+  font-size: 12px;
+  color: var(--sub);
+  display: block;
+}
+
+#gastos-demo .dialog-metrics strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+#gastos-demo .dialog-scroll h3 {
+  font-size: 15px;
+  margin: 24px 0 4px;
+}
+
+#gastos-demo #dialog-list p {
+  padding: 24px 0;
+}
+
+@keyframes dialog-enter {
+  from {
+    transform: translateY(14px);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 580px) {
+  #gastos-demo #demo-dialog {
+    width: 100%;
+    max-width: 100%;
+    max-height: 88dvh;
+    margin: auto 0 0;
+    border-radius: 24px 24px 0 0;
+    border-bottom: 0;
+  }
+
+  #gastos-demo .dialog-heading {
+    padding: 18px;
+  }
+
+  #gastos-demo .dialog-scroll {
+    padding: 18px 18px max(22px, env(safe-area-inset-bottom));
+  }
+
+  #gastos-demo .dialog-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #gastos-demo .dialog-metrics > div:last-child {
+    grid-column: 1/-1;
+  }
+
+  #gastos-demo #demo-dialog[open] {
+    animation: dialog-enter 0.25s ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #gastos-demo #demo-dialog[open] {
+    animation: none;
+  }
+}
+
+#gastos-demo .overview {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#gastos-demo .overview .hero {
+  padding: 28px 30px;
+  background: linear-gradient(115deg, #204b39, #356853);
+}
+
+#gastos-demo .overview .hero strong {
+  font-size: 44px;
+  margin: 12px 0;
+  letter-spacing: -1.6px;
+}
+
+#gastos-demo .hero .track {
+  margin-top: 28px;
+  height: 10px;
+}
+
+#gastos-demo .hero-foot {
+  font-size: 14px;
+}
+
+#gastos-demo button.all-expenses {
+  margin-top: 24px;
+  border: 0;
+  border-top: 1px solid #ffffff30;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  width: 100%;
+  text-align: left;
+  padding: 16px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+#gastos-demo button.all-expenses:hover {
+  color: #d8edb9;
+}
+
+@media (max-width: 580px) {
+  #gastos-demo .overview .hero {
+    padding: 24px 20px;
+  }
+
+  #gastos-demo .overview .hero strong {
+    font-size: 34px;
+  }
+
+  #gastos-demo .hero-foot {
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+}
+
+#gastos-demo .compact-movement {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#gastos-demo .compact-movement:last-child {
+  border-bottom: 0;
+}
+
+#gastos-demo .movement-first {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+#gastos-demo .movement-first details {
+  min-width: 0;
+  flex: 1;
+}
+
+#gastos-demo .movement-first summary {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  list-style: none;
+  padding: 3px 0;
+  font-size: 14px;
+}
+
+#gastos-demo .movement-first summary::-webkit-details-marker {
+  display: none;
+}
+
+#gastos-demo .movement-first details[open] summary {
+  color: var(--sub);
+}
+
+#gastos-demo .movement-first details p {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  padding: 4px 0;
+}
+
+#gastos-demo .movement-first b {
+  font-size: 14px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  padding-top: 3px;
+}
+
+#gastos-demo .movement-meta {
+  display: flex;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  color: var(--sub);
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+#gastos-demo .movement-meta span {
+  overflow-wrap: anywhere;
+}
+
+#gastos-demo .dialog-scroll {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 16px 20px;
+  min-height: 0;
+}
+
+#gastos-demo .dialog-metrics {
+  flex-shrink: 0;
+  padding: 12px;
+  gap: 8px;
+}
+
+#gastos-demo .dialog-scroll h3 {
+  flex-shrink: 0;
+  margin: 16px 0 6px;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+#gastos-demo #dialog-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  max-height: 48dvh;
+  scrollbar-gutter: stable;
+  padding-right: 5px;
+}
+
+#gastos-demo .dialog-heading {
+  padding: 16px 20px;
+}
+
+#gastos-demo .dialog-metrics strong {
+  font-size: 15px;
+}
+
+@media (max-width: 580px) {
+  #gastos-demo .dialog-scroll {
+    padding: 12px 16px 18px;
+  }
+
+  #gastos-demo .dialog-heading {
+    padding: 14px 16px;
+  }
+
+  #gastos-demo .dialog-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #gastos-demo .dialog-metrics > div:last-child {
+    grid-column: auto;
+  }
+
+  #gastos-demo .dialog-metrics strong {
+    font-size: 13px;
+  }
+
+  #gastos-demo .dialog-metrics span {
+    font-size: 11px;
+  }
+
+  #gastos-demo #dialog-list {
+    max-height: 50dvh;
+  }
+}
+
+@media (pointer: coarse) {
+  #gastos-demo .movement-first summary {
+    min-height: 34px;
+  }
+}
+
+#gastos-demo .overview .hero {
+  padding: 16px 20px;
+}
+
+#gastos-demo .overview .hero > span {
+  font-size: 13px;
+}
+
+#gastos-demo .overview .hero strong {
+  font-size: 30px;
+  letter-spacing: -0.8px;
+  margin: 4px 0;
+}
+
+#gastos-demo .hero p {
+  font-size: 12px;
+  margin: 0;
+}
+
+#gastos-demo .hero .track {
+  height: 6px;
+  margin: 12px 0 6px;
+}
+
+#gastos-demo .hero-foot {
+  font-size: 12px;
+}
+
+#gastos-demo button.all-expenses {
+  font-size: 12px;
+  margin-top: 10px;
+  padding-top: 8px;
+  min-height: 36px;
+}
+
+#gastos-demo .headline {
+  margin: 20px 0 14px;
+}
+
+@media (max-width: 580px) {
+  #gastos-demo .overview .hero {
+    padding: 14px 16px;
+  }
+
+  #gastos-demo .overview .hero strong {
+    font-size: 28px;
+  }
+
+  #gastos-demo .hero-foot {
+    font-size: 12px;
+  }
+}
+
+body {
+  margin: 0;
+  background: light-dark(#f5f7f3, #17221e);
+  font-family: Arial, sans-serif;
+}
+
+#gastos-demo .confirm-label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+#gastos-demo .confirm-label input {
+  width: 20px;
+  margin: 0;
+}
+
+#gastos-demo #close-form {
+  padding: 0;
+}
+
+#gastos-demo button {
+  cursor: pointer;
+}
+
+#gastos-demo button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+#gastos-demo #demo-budget-note {
+  font-size: 12px;
+}
+
+#gastos-demo .brand-icon {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #e3e5e4;
+  vertical-align: middle;
+}
+
+#gastos-demo .brand-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  padding: 2px;
+}
+
+#gastos-demo .brand-icon.fallback {
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+#gastos-demo .movement-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#gastos-demo .movement-meta .brand-icon {
+  width: 20px;
+  height: 20px;
+  flex-basis: 20px;
+}
+
+#gastos-demo .sheet-shortcut {
+  text-align: center;
+  margin-top: 20px;
+}
+
+#gastos-demo .sheet-shortcut a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 10px 8px;
+  font-size: 12px;
+  color: var(--sub);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#gastos-demo .sheet-shortcut a:hover {
+  color: var(--ink);
+}
+
+#gastos-demo .sheet-shortcut a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 6px;
+}

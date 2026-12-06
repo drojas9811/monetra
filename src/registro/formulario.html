@@ -1,0 +1,36 @@
+<section id="demo-form-panel" hidden>
+  <div class="headline">
+    <div>
+      <span class="eyebrow">UN MOVIMIENTO A LA VEZ</span>
+      <h1>Nuevo gasto</h1>
+    </div>
+  </div>
+  <form id="demo-form">
+    <p id="demo-form-hint"></p>
+    <label
+      >Concepto<input
+        id="demo-concept"
+        required
+        maxlength="100"
+        placeholder="Ej. Mercado de la semana" /></label
+    ><label
+      >Valor en COP<input
+        id="demo-amount"
+        type="text"
+        inputmode="numeric"
+        autocomplete="off"
+        required
+        placeholder="$ 150.000" /></label
+    ><label>Bolsillo<select id="demo-category"></select></label>
+    <div class="payment-fields">
+      <label
+        >Medio de pago<select id="demo-payment" required></select></label
+      ><label>Banco<select id="demo-bank" required></select></label>
+    </div>
+    <button class="add" type="submit">Registrar gasto</button
+    ><button type="button" data-action="summary">
+      Volver al resumen
+    </button>
+    <p id="form-status" role="alert"></p>
+  </form>
+</section>

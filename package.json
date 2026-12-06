@@ -1,0 +1,20 @@
+{
+  "name": "monetra",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build:apps-script": "node scripts/build-apps-script.mjs",
+    "dev": "node dev/server.mjs",
+    "dev:reset": "node dev/server.mjs --reset",
+    "test": "node --test",
+    "check:package": "node scripts/check-package.mjs",
+    "deploy:staging": "node scripts/deploy-staging.mjs"
+  },
+  "devDependencies": {
+    "@google/clasp": "3.4.1"
+  }
+}
